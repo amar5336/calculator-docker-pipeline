@@ -34,6 +34,26 @@ pipeline {
                 junit '**/target/surefire-reports/*.xml'
             }
         }
+        stage('SonarQube Analysis') {
+
+            steps {
+
+                withSonarQubeEnv('SonarQube-Server') {
+
+                    withCredentials([string(
+                        credentialsId: 'sonarqube-token',
+                        variable: 'SONAR_AUTH_TOKEN'
+                    )]) {
+
+                        bat 'mvn sonar:sonar -Dsonar.token=%SONAR_AUTH_TOKEN%'
+
+                    }
+
+                }
+
+            }
+
+        }
 
         stage('Docker Image Build') {
             steps {
