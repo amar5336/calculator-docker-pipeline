@@ -1,13 +1,13 @@
-package com.calculator;
+package com.calci;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-public class CalculatorTest {
+public class CalciTest {
 
-    private final Calculator calculator = new Calculator();
+    private final Calci calculator = new Calci();
 
     @Test
     void testAdd() {

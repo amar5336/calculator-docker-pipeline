@@ -1,6 +1,6 @@
-package com.calculator;
+package com.calci;
 
-public class CalculatorApp {
+public class CalciApp {
 
     public static void main(String[] args) {
         System.out.println("Simple Calculator Application");
